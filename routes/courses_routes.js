@@ -26,7 +26,12 @@ router.route ('/')
 
 router.route('/:id') 
             .get(getCourseById)
-            .patch(updateCourse)
+            // Updating a course is a privileged action: same rule as create and delete.
+            .patch(
+                verifyToken,
+                allowTo(userRoles.ADMIN, userRoles.INSTRUCTOR),
+                updateCourse
+                )
             .delete(verifyToken, allowTo(userRoles.ADMIN, userRoles.INSTRUCTOR), deleteCourse)
 
 
