@@ -8,7 +8,7 @@ const {addNewCourse} = require('../controller/course_controllers/add_course_cont
 const {updateCourse} = require('../controller/course_controllers/update_course_controller');
 const {deleteCourse} = require('../controller/course_controllers/delete_courses_controller');   
 const {validateCourse}= require('../middlewares/validation_schema');
-const verifyToken = require('../middlewares/verfiyToken');
+const verifyToken = require('../middlewares/verifyToken');
 const userRoles = require('../utils/roles');
 const allowTo = require('../middlewares/allowedTo');
 
