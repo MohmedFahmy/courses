@@ -6,8 +6,9 @@ const app_errors = require('../../utils/app_errors');
 const getAllCourses =asyncWrapper(
   async (req, res) => {
   const query = req.query;
-  const limit =query.limit || 10;
-  const page =query.page || 1;
+  // Query parameters arrive as strings, and a non-numeric value must not reach Mongo.
+  const limit = Number(query.limit) > 0 ? Number(query.limit) : 10;
+  const page = Number(query.page) > 0 ? Number(query.page) : 1;
   const skip = (page - 1) * limit;
  const courses = await Course.find({},{"__v": false}).limit(limit).skip(skip);
     res.json({status: http_status_text.SUCCESS, msg: 'Courses retrieved successfully', data: {courses: courses},});
