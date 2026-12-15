@@ -1,15 +1,24 @@
 {
-  "name": "session5",
+  "name": "courses-api",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "run": "nodemon index.js"
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "nodejs",
+    "express",
+    "mongodb",
+    "mongoose",
+    "jwt",
+    "rest-api",
+    "courses"
+  ],
+  "author": "Mohamed Fahmy",
   "license": "ISC",
-  "description": "",
+  "description": "REST API for a courses platform: Node.js, Express 5 and MongoDB (Mongoose) with JWT authentication, role-based permissions, avatar upload and full course CRUD.",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
@@ -17,7 +26,6 @@
     "express": "^5.1.0",
     "express-validator": "^7.2.1",
     "jsonwebtoken": "^9.0.3",
-    "mongoos": "^0.0.1-security",
     "mongoose": "^8.19.2",
     "multer": "^2.0.2",
     "validator": "^13.15.23"
