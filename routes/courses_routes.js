@@ -8,7 +8,7 @@ const {addNewCourse} = require('../controller/course_controllers/add_course_cont
 const {updateCourse} = require('../controller/course_controllers/update_course_controller');
 const {deleteCourse} = require('../controller/course_controllers/delete_courses_controller');   
 const {validateCourse}= require('../middlewares/validation_schema');
-const verifyToken = require('../middlewares/verfiyToken');
+const verifyToken = require('../middlewares/verifyToken');
 const userRoles = require('../utils/roles');
 const allowTo = require('../middlewares/allowedTo');
 
@@ -26,7 +26,12 @@ router.route ('/')
 
 router.route('/:id') 
             .get(getCourseById)
-            .patch(updateCourse)
+            // Updating a course is a privileged action: same rule as create and delete.
+            .patch(
+                verifyToken,
+                allowTo(userRoles.ADMIN, userRoles.INSTRUCTOR),
+                updateCourse
+                )
             .delete(verifyToken, allowTo(userRoles.ADMIN, userRoles.INSTRUCTOR), deleteCourse)
 
 
